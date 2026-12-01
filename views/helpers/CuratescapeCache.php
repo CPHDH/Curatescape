@@ -4,9 +4,13 @@ class Curatescape_View_Helper_CuratescapeCache extends Zend_View_Helper_Abstract
 		return $this;
 	}
 	public function Config($seconds = 300, $bypassLoggedIn = true){
-		if($this->Bypass($bypassLoggedIn)) return null;
+		if(!$this->cachablePath()) return null;
+		if($bypassLoggedIn && current_user()){
+			header('Cache-Control: private, no-store');
+			return null;
+		}
 		header('Expires: '.gmdate('D, d M Y H:i:s \G\M\T', time() + intval($seconds)));
-		header('Cache-Control: public, max-age='.intval($seconds));
+		header('Cache-Control: public, max-age='.intval($seconds).', stale-if-error=86400');
 	}
 	public function Bypass($bypassLoggedIn = true){
 		if(!$this->cachablePath()) return true;
