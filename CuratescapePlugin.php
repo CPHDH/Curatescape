@@ -83,7 +83,7 @@ class CuratescapePlugin extends Omeka_Plugin_AbstractPlugin{
 		'curatescape_format_warnings' => 1,
 		'curatescape_inline_factoids' => 1,
 		'curatescape_json_cache' => '600',
-		'curatescape_json_storage' => '300',
+		'curatescape_json_storage' => '600',
 		'curatescape_map_cluster_colors' => null,
 		'curatescape_map_clusters' => 0,
 		'curatescape_map_fixed_center' => 0,

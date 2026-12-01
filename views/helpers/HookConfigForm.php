@@ -173,8 +173,8 @@ class Curatescape_View_Helper_HookConfigForm extends Zend_View_Helper_Abstract{
 				array(
 				'0' => __('Disable cache'),
 				'60' => __('1 minute'),
-				'300' => __('5 minutes (default)'),
-				'600' => __('10 minutes'),
+				'300' => __('5 minutes'),
+				'600' => __('10 minutes (default)'),
 				'1800' => __('30 minutes'),
 				'3600' => __('1 hour'),
 				'43200' => __('12 hours'),
