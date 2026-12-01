@@ -9,7 +9,6 @@ class Curatescape_View_Helper_CuratescapeCache extends Zend_View_Helper_Abstract
 			header('Cache-Control: private, no-store');
 			return null;
 		}
-		header('Expires: '.gmdate('D, d M Y H:i:s \G\M\T', time() + intval($seconds)));
 		header('Cache-Control: public, max-age='.intval($seconds).', stale-if-error=86400');
 	}
 	public function Bypass($bypassLoggedIn = true){
