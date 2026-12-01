@@ -137,7 +137,9 @@ class CuratescapeTour extends Omeka_Record_AbstractRecord
 			}
 		}
 		$this->updateSearchIndex();
-		get_view()->CuratescapeCache()->CacheBustManual(_JSON_TOURS_FILE_, true);
+		$cache = get_view()->CuratescapeCache();
+		$cache->CacheBustManual(_JSON_TOURS_FILE_, true);
+		$cache->dispatchRefreshJobs();
 	}
 
 	protected function beforeDelete()

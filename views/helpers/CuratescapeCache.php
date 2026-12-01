@@ -61,6 +61,23 @@ class Curatescape_View_Helper_CuratescapeCache extends Zend_View_Helper_Abstract
 			}
 		}
 	}
+	public function dispatchRefreshJobs($refreshDashboard = false){
+		set_option('curatescape_web_root', WEB_ROOT);
+		try {
+			$jobDispatcher = Zend_Registry::get('bootstrap')->getResource('jobs');
+			$jobDispatcher->sendLongRunning('Curatescape_Job_RefreshJsonCache');
+			if($refreshDashboard) $jobDispatcher->sendLongRunning('Curatescape_Job_RefreshDashboardCache');
+		} catch (Throwable $e) {
+			try {
+				$jobDispatcher = Zend_Registry::get('job_dispatcher');
+				$jobDispatcher->send('Curatescape_Job_RefreshJsonCache');
+				if($refreshDashboard) $jobDispatcher->send('Curatescape_Job_RefreshDashboardCache');
+			} catch (Throwable $e) {
+				(new Curatescape_Job_RefreshJsonCache([], null))->perform();
+				if($refreshDashboard) (new Curatescape_Job_RefreshDashboardCache([], null))->perform();
+			}
+		}
+	}
 	public function CacheBustManual($filepath, $afterSave = false){ 
 		if( $afterSave ||
 			(
