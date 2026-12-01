@@ -3,9 +3,9 @@ class Curatescape_View_Helper_CuratescapeCache extends Zend_View_Helper_Abstract
 	public function CuratescapeCache(){
 		return $this;
 	}
-	public function Config($seconds = 300, $bypassLoggedIn = true){
+	public function Config($seconds = 300){
 		if(!$this->cachablePath()) return null;
-		if($bypassLoggedIn && current_user()){
+		if(current_user()){
 			header('Cache-Control: private, no-store');
 			return null;
 		}
