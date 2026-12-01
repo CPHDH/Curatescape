@@ -18,7 +18,7 @@ class Curatescape_View_Helper_CuratescapeCache extends Zend_View_Helper_Abstract
 		if(
 			/* $maxSeconds = '0' means cache is disabled, return false and generate from db */
 			!boolval($maxSeconds) ||
-			!$this->cachablePath() ||
+			($bypassLoggedIn && !$this->cachablePath()) || // false = path and login checks don't apply (/admin/)
 			($bypassLoggedIn && current_user()) ||
 			!file_exists($filepath) ||
 			!is_readable($filepath) ||
