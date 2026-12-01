@@ -100,6 +100,10 @@ class Curatescape_View_Helper_CuratescapeCache extends Zend_View_Helper_Abstract
 		if($base && str_starts_with($requestUri, $base)){
 			$requestUri = substr($requestUri, strlen($base));
 		}
-		return boolval(in_array($requestUri, _CACHEABLE_PATHS_));
+		// browse endpoints (exact match guards against query-param variants)
+		if($requestUri === '/items/browse?output=mobile-json') return true;
+		if($requestUri === '/tours/browse?output=mobile-json') return true;
+		// individual show endpoints: integer ID in path, no extra query params
+		return boolval(preg_match('#^/(items|tours)/show/\d+\?output=mobile-json$#', $requestUri));
 	}
 }
