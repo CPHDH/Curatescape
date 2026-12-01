@@ -1114,8 +1114,12 @@ msgstr ""
 "Sélectionnez l'emplacement où la signature formatée doit être affichée."
 
 #: views/helpers/HookConfigForm.php:32
-msgid "Before Lede (default)"
-msgstr "Avant l'accroche (par défaut)"
+msgid "Before Lede"
+msgstr "Avant l'accroche"
+
+#: views/helpers/HookConfigForm.php:32 views/helpers/HookConfigForm.php:54 views/helpers/HookConfigForm.php:69 views/helpers/HookConfigForm.php:88 views/helpers/HookConfigForm.php:160 views/helpers/HookConfigForm.php:177
+msgid "default"
+msgstr "par défaut"
 
 #: views/helpers/HookConfigForm.php:33
 msgid "After Lede"
@@ -1205,8 +1209,8 @@ msgstr ""
 "premiers objets de la visite pour créer un mini-collage."
 
 #: views/helpers/HookConfigForm.php:54
-msgid "Composite (default)"
-msgstr "Composite (par défaut)"
+msgid "Composite"
+msgstr "Composite"
 
 #: views/helpers/HookConfigForm.php:55
 msgid "First image from first tour stop"
@@ -1312,10 +1316,6 @@ msgstr "Style de carte secondaire"
 #: views/helpers/HookConfigForm.php:87
 msgid "Select the secondary map style."
 msgstr "Sélectionnez le style de carte secondaire."
-
-#: views/helpers/HookConfigForm.php:88
-msgid "None (default)"
-msgstr "Aucun (par défaut)"
 
 #: views/helpers/HookConfigForm.php:92
 msgid ""
@@ -1648,10 +1648,6 @@ msgstr "1 minute"
 msgid "5 minutes"
 msgstr "5 minutes"
 
-#: views/helpers/HookConfigForm.php:155
-msgid "10 minutes (default)"
-msgstr "10 minutes (par défaut)"
-
 #: views/helpers/HookConfigForm.php:156 views/helpers/HookConfigForm.php:173
 msgid "30 minutes"
 msgstr "30 minutes"
@@ -1698,10 +1694,6 @@ msgstr ""
 "fichiers de cache du serveur sont automatiquement effacés lors de "
 "l'enregistrement d'un élément. Le cache du serveur est contourné pour les "
 "utilisateurs connectés. %s"
-
-#: views/helpers/HookConfigForm.php:171
-msgid "5 minutes (default)"
-msgstr "5 minutes (par défaut)"
 
 #: views/helpers/HookConfigForm.php:172
 msgid "10 minutes"

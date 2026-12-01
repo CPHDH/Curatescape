@@ -29,7 +29,7 @@ class Curatescape_View_Helper_HookConfigForm extends Zend_View_Helper_Abstract{
 			<!-- Byline -->
 			<?php echo $this->configFormSelect('curatescape_byline', __('Byline Location'), __('Select the location where the formatted byline should be displayed.'),
 				array(
-				'before_lede' => __('Before Lede (default)'),
+				'before_lede' => sprintf('%s (%s)', __('Before Lede'), __('default')),
 				'after_lede' => __('After Lede'),
 				'none' => __('None (do not display)')
 				)
@@ -51,7 +51,7 @@ class Curatescape_View_Helper_HookConfigForm extends Zend_View_Helper_Abstract{
 			<!-- Thumb Style-->
 			<?php echo $this->configFormSelect('curatescape_tour_thumb_style', __('Tour Thumbnail'), __('Select the style of thumbnail image to use when browsing tours. The composite style combines the first image from the first four Items on the Tour to create a mini-collage.'),
 				array(
-				'composite' => __('Composite (default)'),
+				'composite' => sprintf('%s (%s)', __('Composite'), __('default')),
 				'first-image' => __('First image from first tour stop'),
 				'none' => __('None')
 				)
@@ -66,7 +66,7 @@ class Curatescape_View_Helper_HookConfigForm extends Zend_View_Helper_Abstract{
 			<?php echo $this->configFormCheckBox('curatescape_map_mirror_geolocation', __('Mirror Geolocation'), __('If checked, use the maps provided by the Geolocation plugin. Uncheck and configure custom options if you are using a Curatescape theme or if you have developed a Curatescape-optimized custom theme. Additional information available in <a target="_blank" href="%s"> plugin documentation</a>.', 'https://omeka.org/classic/plugins/'._PLUGIN_NAME_));?>
 			<span class="map-settings">
 				<?php $mapLayers = array(
-					'OFM_LIBERTY'=>__('Open Free Map | Liberty (default)'),
+					'OFM_LIBERTY'=>sprintf('%s (%s)', __('Open Free Map | Liberty'), __('default')),
 					'CARTO_VOYAGER'=>__('CartoDB | Voyager (API key required)'),
 					'CARTO_DARKMATTER'=>__('CartoDB | Dark Matter (API key required)'),
 					'CARTO_POSITRON'=>__('CartoDB | Positron (API key required)'),
@@ -85,7 +85,7 @@ class Curatescape_View_Helper_HookConfigForm extends Zend_View_Helper_Abstract{
 				);?>
 				<!-- Map Secondary -->
 				<?php echo $this->configFormSelect('curatescape_map_secondary_layer', __('Secondary Map Style'), __('Select the secondary map style.'),
-					array_merge(array(''=>__('None (default)')), $mapLayers)
+					array_merge(array(''=>sprintf('%s (%s)', __('None'), __('default'))), $mapLayers)
 				);?>
 				<span class="custom-settings">
 					<!-- Custom URL -->
@@ -157,7 +157,7 @@ class Curatescape_View_Helper_HookConfigForm extends Zend_View_Helper_Abstract{
 				'0' => __('Disable cache'),
 				'60' => __('1 minute'),
 				'300' => __('5 minutes'),
-				'600' => __('10 minutes (default)'),
+				'600' => sprintf('%s (%s)', __('10 minutes'), __('default')),
 				'1800' => __('30 minutes'),
 				'3600' => __('1 hour'),
 				'43200' => __('12 hours'),
@@ -174,7 +174,7 @@ class Curatescape_View_Helper_HookConfigForm extends Zend_View_Helper_Abstract{
 				'0' => __('Disable cache'),
 				'60' => __('1 minute'),
 				'300' => __('5 minutes'),
-				'600' => __('10 minutes (default)'),
+				'600' => sprintf('%s (%s)', __('10 minutes'), __('default')),
 				'1800' => __('30 minutes'),
 				'3600' => __('1 hour'),
 				'43200' => __('12 hours'),
