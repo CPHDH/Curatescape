@@ -11,18 +11,15 @@ class Curatescape_View_Helper_CuratescapeCache extends Zend_View_Helper_Abstract
 		}
 		header('Cache-Control: public, max-age='.intval($seconds).', stale-if-error=86400');
 	}
-	public function Bypass($bypassLoggedIn = true){
-		if(!$this->cachablePath()) return true;
-		return boolval($bypassLoggedIn && current_user());
-	}
-	public function FileIsCurrent($filepath, $maxSeconds){
+	private function FileIsCurrent($filepath, $maxSeconds){
 		return boolval( time()-filemtime($filepath) < intval($maxSeconds) );
 	}
 	public function GetCacheFile($filepath, $maxSeconds = 0, $bypassLoggedIn = true){
 		if(
 			/* $maxSeconds = '0' means cache is disabled, return false and generate from db */
 			!boolval($maxSeconds) ||
-			$this->Bypass($bypassLoggedIn) ||
+			!$this->cachablePath() ||
+			($bypassLoggedIn && current_user()) ||
 			!file_exists($filepath) ||
 			!is_readable($filepath) ||
 			!$this->FileIsCurrent($filepath, $maxSeconds)
