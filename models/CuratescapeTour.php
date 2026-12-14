@@ -26,6 +26,11 @@ class CuratescapeTour extends Omeka_Record_AbstractRecord
 		'Tags'=> 'getTags'
 	);
 
+	public function getRecordUrl($action = 'show')
+	{
+		return array('controller' => 'tours', 'action' => $action, 'id' => $this->id);
+	}
+
 	public function _initializeMixins()
 	{
 		$this->_mixins[] = new Mixin_Search($this);
