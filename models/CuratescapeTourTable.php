@@ -38,4 +38,17 @@ class CuratescapeTourTable extends Omeka_Db_Table
 		}
 		return $select;
 	}
+
+	public function filterByTags($select, $tags)
+	{
+		if(!is_array($tags)){
+			$tags = explode(get_option('tag_delimiter'), $tags);
+		}
+		$tags = array_filter(array_map('trim', $tags), 'strlen');
+		$db = $this->getDb();
+		foreach(array_values($tags) as $i => $tag){
+			$select->joinInner(array("rt$i" => $db->RecordsTag), "rt$i.record_id = curatescape_tours.id AND rt$i.record_type = 'CuratescapeTour'", array())
+				->joinInner(array("t$i" => $db->Tag), $db->quoteInto("t$i.id = rt$i.tag_id AND t$i.name = ?", $tag), array());
+		}
+	}
 }
