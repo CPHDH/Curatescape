@@ -17,7 +17,11 @@ for lang in de_DE es_ES fr_FR; do
     msgmerge --backup=off --update $lang.po template.base.pot
     msgfmt --check --statistics -o $lang.mo $lang.po
 done
+cp es_ES.mo es.mo
+cp fr_FR.mo fr.mo
 ```
+
+Omeka loads `<locale>.mo` for the site's configured locale, and core's Spanish and French locales are `es` and `fr`. The `es.mo` and `fr.mo` copies cover sites using those; there are no separate `es.po` or `fr.po` files.
 
 ### IMPORTANT: plural strings must remain `msgid_plural` entries
 
